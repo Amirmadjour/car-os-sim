@@ -1,32 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
+  --background: #050505;
   --foreground: #ffffff;
-  --tesla-bg: #111111;
-  --tesla-accent: #3d5afe;
 }
 
 body {
-  background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+  background: #000;
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   overflow: hidden;
   height: 100vh;
+  margin: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end; /* Dashboard sits at bottom of viewport */
   justify-content: center;
 }
 
 @layer utilities {
-  .tesla-screen {
-    @apply relative bg-[#0a0a0a] rounded-[1.5rem] border-[8px] border-[#1a1a1a] shadow-[0_0_80px_rgba(0,0,0,0.8),inset_0_0_15px_rgba(255,255,255,0.05)] overflow-hidden;
-    aspect-ratio: 16 / 10;
-    width: 70vw;
-    max-width: 1000px;
-  }
-  
-  .tesla-glass {
-    @apply backdrop-blur-3xl bg-white/[0.03] border border-white/5;
+  .tesla-dashboard-physical {
+    @apply relative bg-[#0a0a0a] rounded-t-[3rem] border-x-[12px] border-t-[12px] border-[#151515] shadow-[0_-20px_100px_rgba(0,0,0,0.9)] overflow-hidden;
+    aspect-ratio: 21 / 9;
+    width: 85vw;
+    max-width: 1200px;
+    height: 45vh; /* Takes up bottom half of view */
+    z-index: 100;
   }
 }
